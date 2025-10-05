@@ -1,0 +1,5 @@
+{
+  "name": "EXITON Task Shell",
+  "description": "A terminal-style task management application with a cyberpunk aesthetic, inspired by Linux shells and CLI tools. Manage your tasks using simple commands in a retro-futuristic interface.",
+  "requestFramePermissions": []
+}
