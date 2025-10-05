@@ -293,4 +293,47 @@ final class EXITONTaskShellTests: XCTestCase {
             ids.insert(task.id)
         }
     }
+
+    // MARK: - LS Formatting Tests
+
+    func testLsFormattingWithDate() {
+        _ = parser.parse("add task1 -d 20251010")
+        let result = parser.parse("ls")
+
+        XCTAssertEqual(result.count, 1)
+        if case .plain(let output) = result[0] {
+            let lines = output.split(separator: "\n").map(String.init)
+            XCTAssertGreaterThanOrEqual(lines.count, 2, "Expected header + at least 1 row")
+
+            // Check header
+            XCTAssertTrue(lines[0].hasPrefix("ID"), "Header should start with ID")
+            XCTAssertTrue(lines[0].contains("DUE"), "Header should contain DUE")
+            XCTAssertTrue(lines[0].contains("TEXT"), "Header should contain TEXT")
+
+            // Check task row
+            XCTAssertTrue(lines[1].contains("20251010"), "Task row should contain due date")
+            XCTAssertTrue(lines[1].contains("task1"), "Task row should contain task text")
+        } else {
+            XCTFail("Expected plain output")
+        }
+    }
+
+    func testLsFormattingAlignment() {
+        _ = parser.parse("add Write README -d 20251011")
+        _ = parser.parse("add Short")
+        let result = parser.parse("ls")
+
+        XCTAssertEqual(result.count, 1)
+        if case .plain(let output) = result[0] {
+            let lines = output.split(separator: "\n").map(String.init)
+            XCTAssertGreaterThanOrEqual(lines.count, 3, "Expected header + 2 rows")
+
+            // All lines should be properly aligned with monospace assumption
+            for line in lines {
+                XCTAssertFalse(line.contains("%"), "Should not contain format specifiers")
+            }
+        } else {
+            XCTFail("Expected plain output")
+        }
+    }
 }

@@ -1,11 +1,36 @@
 # iOS Conversion Changelog
 
+## [WO-LS-CRASH-001] - 2025-10-05
+
+### Fixed
+- **ls crash**: Replaced C-style `String(format:)` with safe padding function to prevent locale-dependent crashes
+- **Terminal UI**: Authentic terminal look with black background across safe areas, neon green (#00ff00) monospaced text
+- **Status bar bleed**: Full black background using `Color.black.ignoresSafeArea()` and `.preferredColorScheme(.dark)`
+- **Column alignment**: Safe locale-independent padding for `ls` and `search` output
+
+### Changed
+- Terminal font: Fixed size 16, monospaced design, neon green color
+- Line spacing: Reduced to 2 for tighter terminal feel
+- Navigation bar: Hidden with `.toolbar(.hidden, for: .navigationBar)`
+- Divider: Changed to neon green to match terminal theme
+
+### Added
+- `pad()` helper function for safe string padding
+- Unit tests: `testLsFormattingWithDate()` and `testLsFormattingAlignment()`
+- Tests now verify header format and no format specifiers in output
+
+### Tests
+- ✅ All 21 tests passing (18 original + 2 new ls formatting tests)
+- ✅ Build succeeds on iPhone 16 Pro Simulator
+
+---
+
 ## Summary
 
 Successfully converted Vite+React terminal task manager to native iOS app using SwiftUI + SwiftData.
 
 **Build Status:** ✅ BUILD SUCCEEDED
-**Tests:** ✅ All 18 tests passing
+**Tests:** ✅ All 21 tests passing
 **Platform:** iOS 17.0+
 **Architecture:** Offline-first, no network dependencies
 

@@ -15,21 +15,26 @@ struct RootView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            TerminalView(logs: logs, theme: themeManager.currentTheme)
+        ZStack {
+            Color.black.ignoresSafeArea()
 
-            Divider()
-                .background(themeManager.currentTheme.primaryColor)
+            VStack(spacing: 0) {
+                TerminalView(logs: logs, theme: themeManager.currentTheme)
 
-            CommandBarView(
-                input: $input,
-                onSubmit: submitCommand,
-                onCommandClick: executeCommand,
-                theme: themeManager.currentTheme,
-                isInputFocused: $isInputFocused
-            )
+                Divider()
+                    .background(Color(hex: "#00ff00"))
+
+                CommandBarView(
+                    input: $input,
+                    onSubmit: submitCommand,
+                    onCommandClick: executeCommand,
+                    theme: themeManager.currentTheme,
+                    isInputFocused: $isInputFocused
+                )
+            }
         }
-        .background(themeManager.currentTheme.backgroundColor)
+        .preferredColorScheme(.dark)
+        .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             showWelcome()
             isInputFocused = true
