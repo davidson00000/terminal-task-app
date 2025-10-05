@@ -109,14 +109,13 @@ class CommandParser {
             return [.plain("No tasks found.")]
         }
 
-        var lines: [String] = []
-        lines.append(String(format: "%-6s %-10s %s", "ID", "DUE", "TEXT"))
-        for task in tasks {
-            let dueStr = task.due ?? "---"
-            lines.append(String(format: "%-6d %-10s %@", task.id, dueStr, task.text))
+        var rows: [String] = []
+        rows.append("\(pad("ID", 6)) \(pad("DUE", 10)) TEXT")
+        for t in tasks {
+            rows.append("\(pad(String(t.id), 6)) \(pad(t.due ?? "---", 10)) \(t.text)")
         }
 
-        return [.plain(lines.joined(separator: "\n"))]
+        return [.plain(rows.joined(separator: "\n"))]
     }
 
     private func handleRm(parts: [String]) -> [OutputLine] {
@@ -160,14 +159,13 @@ class CommandParser {
             return [.plain("No tasks found.")]
         }
 
-        var lines: [String] = []
-        lines.append(String(format: "%-6s %-10s %s", "ID", "DUE", "TEXT"))
-        for task in results {
-            let dueStr = task.due ?? "---"
-            lines.append(String(format: "%-6d %-10s %@", task.id, dueStr, task.text))
+        var rows: [String] = []
+        rows.append("\(pad("ID", 6)) \(pad("DUE", 10)) TEXT")
+        for t in results {
+            rows.append("\(pad(String(t.id), 6)) \(pad(t.due ?? "---", 10)) \(t.text)")
         }
 
-        return [.plain(lines.joined(separator: "\n"))]
+        return [.plain(rows.joined(separator: "\n"))]
     }
 
     private func handleTheme(parts: [String]) -> [OutputLine] {
@@ -196,6 +194,11 @@ class CommandParser {
     }
 
     // MARK: - Helpers
+
+    private func pad(_ s: String, _ w: Int) -> String {
+        let n = s.count
+        return n >= w ? s : s + String(repeating: " ", count: w - n)
+    }
 
     private func generateUniqueId() -> Int {
         let descriptor = FetchDescriptor<TaskEntity>()

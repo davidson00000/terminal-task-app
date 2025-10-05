@@ -13,6 +13,7 @@ Native iOS conversion of the EXITON Task Shell terminal-style task management ap
 - ✅ Persistent storage using SwiftData
 - ✅ Haptic feedback on task add/remove
 - ✅ Landscape-optimized, portrait-supported
+- ✅ Authentic terminal look: black background, neon green monospaced font
 
 ## Requirements
 
@@ -149,13 +150,26 @@ Tests cover:
 - ✅ Help/Info markdown rendering
 - ✅ Unknown command handling
 - ✅ Unique ID generation (100 tasks)
+- ✅ LS formatting (with date, alignment, no crashes)
+
+## Terminal Font Setup
+
+The app now uses a monospaced system font (SF Mono equivalent) at size 16 for the terminal body text. This ensures proper column alignment for `ls` and `search` commands.
+
+**Current Setup:**
+- Font: `.font(.system(size: 16, weight: .regular, design: .monospaced))`
+- Color: Neon green `#00ff00`
+- Background: Black across all safe areas
+- Line spacing: 2px for tight terminal feel
+
+**Optional: Add Orbitron Font**
+To use the Orbitron font from the web version:
+1. Add `Orbitron-*.ttf` files to the project
+2. Update `Info.plist` with "Fonts provided by application"
+3. Change terminal text to `.font(.custom("Orbitron", size: 16))`
+4. Keep banner/logo using Orbitron, body text should stay monospaced for alignment
 
 ## Known Limitations
-
-1. **No Orbitron font** - Currently uses SF Mono (system monospaced). To add Orbitron:
-   - Add `Orbitron-*.ttf` to project
-   - Update `Info.plist` with "Fonts provided by application"
-   - Change `.font(.system(.body, design: .monospaced))` to `.font(.custom("Orbitron", size: 14))`
 
 2. **Exit command** - iOS apps cannot programmatically close themselves. The `exit` command displays a message instead.
 
